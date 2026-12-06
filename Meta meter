@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loaitaxi - מחשבון מונית</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:20px;color:#222;text-align:center}
+.logo{width:90px;height:90px;background:#000;color:#FFD400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;margin:0 auto 4px;border:3px solid #FFD400}
+h1{margin:4px 0;font-size:22px}
+.sub{color:#555;margin-bottom:20px}
+.box{max-width:520px;margin:0 auto;background:#FFF8E1;border:1px solid #FFD400;border-radius:14px;padding:18px;text-align:right}
+label{display:block;margin:14px 0 5px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button.calc{width:100%;margin-top:18px;padding:14px;background:#FFD400;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+.result{margin-top:16px;background:#fff;border:1px dashed #999;border-radius:10px;padding:12px;display:none}
+.price{font-size:28px;font-weight:900}
+.lang{margin-bottom:12px} .lang button{padding:7px 12px;border-radius:20px;border:1px solid #ccc;background:#eee;cursor:pointer;margin:0 3px}
+.lang button.active{background:#ddd}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="lang">
+<button onclick="setLang('he')" id="b-he" class="active">עברית</button>
+<button onclick="setLang('ar')" id="b-ar">العربية</button>
+<button onclick="setLang('en')" id="b-en">English</button>
+</div>
+<div class="logo">L AI</div>
+<h1 id="title">מחשבון מונית - תעריף 2027</h1>
+<div class="sub" id="subtitle">מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב</div>
+
+<div class="box">
+<label id="l-from">עיר מוצא</label>
+<input id="from" list="cities" placeholder="">
+<datalist id="cities"></datalist>
+
+<label id="l-to">עיר יעד</label>
+<input id="to" list="cities" value="נמל התעופה בן גוריון" placeholder="">
+
+<div class="row">
+<div><label id="l-date">תאריך</label><input type="date" id="date"></div>
+<div><label id="l-time">שעה</label><input type="time" id="time"></div>
+</div>
+<div class="row">
+<div><label id="l-pass">נוסעים</label><select id="pass"></select></div>
+<div><label id="l-bags">מזוודות</label><select id="bags"></select></div>
+</div>
+
+<button class="calc" onclick="calc()" id="btn">חשב מחיר מוסכם</button>
+
+<div class="result" id="res">
+<div id="r-dist"></div>
+<div id="r-time"></div>
+<div style="margin-top:8px"><span id="r-label">מחיר מוסכם:</span> <span class="price" id="r-price"></span> ₪</div>
+<div><small id="r-note">חישוב ממרכז העיר למרכז העיר, בממוצע. בלי כתובת, בלי רחוב.</small></div>
+<div style="margin-top:10px"><button onclick="book()" style="padding:10px 18px;background:#25D366;border:none;border-radius:10px;font-weight:bold;cursor:pointer">הזמנה ב-WhatsApp</button></div>
+</div>
+</div>
+
+<script>
+const CITIES = {
+"ירושלים":[31.7683,35.2137],"תל אביב-יפו":[32.0853,34.7818],"תל אביב":[32.0853,34.7818],"חיפה":[32.7940,34.9896],"ראשון לציון":[31.9730,34.7925],"פתח תקווה":[32.0870,34.8870],"אשדוד":[31.8014,34.6435],"נתניה":[32.3215,34.8532],"באר שבע":[31.2518,34.7913],"חולון":[32.0150,34.7870],"בני ברק":[32.0870,34.8330],"רמת גן":[32.0820,34.8100],"אשקלון":[31.6693,34.5715],"רחובות":[31.8947,34.8113],"בת ים":[32.0170,34.7450],"הרצליה":[32.1660,34.8240],"כפר סבא":[32.1740,34.9060],"רעננה":[32.1830,34.8710],"מודיעין":[31.8980,35.0060],"נהריה":[33.0050,35.0970],"עכו":[32.9230,35.0700],"אילת":[29.5580,34.9480],"טבריה":[32.7920,35.5420],"צפת":[32.9640,35.4950],"נצרת":[32.7020,35.2970],"עפולה":[32.6090,35.2900],"דימונה":[31.0660,35.0330],"לוד":[31.9500,34.9000],"רמלה":[31.9250,34.8660],"יבנה":[31.9190,34.7380],"נס ציונה":[31.9290,34.8000],"גבעתיים":[32.0710,34.8100],"קריית אונו":[32.0600,34.8880],"קריית גת":[31.6080,34.7700],"כרמיאל":[32.9160,35.3010],"ערד":[31.2600,35.1940],"נמל התעופה בן גוריון":[32.0090,34.8860],"נתב״ג":[32.0090,34.8860]
+};
+// מחירים קבועים לנתב"ג
+const FIXED = {"חיפה":480,"תל אביב-יפו":170,"תל אביב":170,"בת ים":160,"חולון":155,"פתח תקווה":160,"נתניה":280,"ירושלים":290,"באר שבע":450,"אשדוד":240,"ראשון לציון":150,"רחובות":140,"רמת גן":160,"הרצליה":190,"כפר סבא":200,"רעננה":200,"אשקלון":300,"טבריה":480,"צפת":520,"אילת":1200};
+
+const dl=document.getElementById('cities');
+Object.keys(CITIES).forEach(c=>{let o=document.createElement('option');o.value=c;dl.appendChild(o);});
+const ps=document.getElementById('pass'); for(let i=1;i<=19;i++){let o=document.createElement('option');o.value=i;o.textContent=i;ps.appendChild(o);}
+const bg=document.getElementById('bags'); for(let i=0;i<=10;i++){let o=document.createElement('option');o.value=i;o.textContent=i;bg.appendChild(o);}
+
+function hav(a,b){const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function round5(n){return Math.ceil(n/5)*5;}
+function calc(){
+let f=document.getElementById('from').value.trim();
+let t=document.getElementById('to').value.trim();
+if(!CITIES[f]||!CITIES[t]){alert('תבחר עיר מהרשימה');return;}
+let dist=hav(CITIES[f],CITIES[t]);
+let price;
+if(t.includes('בן גוריון')||t.includes('נתב')&&FIXED[f]) price=FIXED[f];
+else if(f.includes('בן גוריון')&&FIXED[t]) price=FIXED[t];
+else price=round5(110+dist*3.2);
+let bags=parseInt(document.getElementById('bags').value);
+if(bags===4) price+=20;
+if(bags>4) price+=60;
+let mins=Math.round(dist*1.4+15);
+document.getElementById('res').style.display='block';
+document.getElementById('r-dist').textContent='מרחק ממוצע מרכז למרכז: '+dist.toFixed(1)+' ק"מ';
+document.getElementById('r-time').textContent='זמן משוער: '+mins+' דקות';
+document.getElementById('r-price').textContent=price;
+}
+function book(){let f=document.getElementById('from').value;let t=document.getElementById('to').value;let p=document.getElementById('r-price').textContent||'';let msg=encodeURIComponent('היי, רוצה להזמין מונית מ-'+f+' ל-'+t+' מחיר: '+p+' ₪');window.open('https://wa.me/972508688825?text='+msg,'_blank');}
+function setLang(l){
+document.documentElement.dir=(l==='en')?'ltr':'rtl';
+document.getElementById('b-he').className=l==='he'?'active':'';document.getElementById('b-ar').className=l==='ar'?'active':'';document.getElementById('b-en').className=l==='en'?'active':'';
+if(l==='he'){document.getElementById('title').textContent='מחשבון מונית - תעריף 2027';document.getElementById('subtitle').textContent='מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב';document.getElementById('l-from').textContent='עיר מוצא';document.getElementById('l-to').textContent='עיר יעד';document.getElementById('btn').textContent='חשב מחיר מוסכם';}
+if(l==='ar'){document.getElementById('title').textContent='حاسبة تاكسي - تعريفة 2027';document.getElementById('subtitle').textContent='تاكسي إلى مطار بن غوريون من كل أنحاء البلاد، ذهابًا وإيابًا';document.getElementById('l-from').textContent='مدينة الانطلاق';document.getElementById('l-to').textContent='مدينة الوصول';document.getElementById('btn').textContent='احسب سعر متفق عليه';}
+if(l==='en'){document.getElementById('title').textContent='Taxi Calculator - Fare 2027';document.getElementById('subtitle').textContent='Taxi to Ben Gurion Airport from all over the country, round trip';document.getElementById('l-from').textContent='Origin city';document.getElementById('l-to').textContent='Destination city';document.getElementById('btn').textContent='Calculate agreed fare';}
+}
+</script>
+</body>
+</html>
