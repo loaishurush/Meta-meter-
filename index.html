@@ -1,193 +1,412 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מחשבון מונית - תעריף 2027</title>
-<style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f6f6f6;margin:0;padding:12px;color:#374151}
-.top{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:16px}
-.logo{width:88px;height:88px;background:#000;color:#FFD400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto;border:3px solid #FFD400}
-h1{text-align:center;font-size:22px;margin:2px 0 0;color:#374151;line-height:1.4}
-.sub{text-align:center;color:#4B5563;font-size:14px;margin:4px 0 10px}
-.langs{display:flex;justify-content:center;gap:8px;margin:8px 0 12px}
-.langs button{padding:8px 18px;border-radius:20px;border:1px solid #d1d5db;background:#e5e7eb;color:#4B5563;cursor:pointer;font-weight:bold}
-.langs button.on{background:#d1d5db;color:#374151;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
-.card{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-top:12px;background:#fff}
-.card h2{font-size:17px;margin:0 0 8px;text-align:center}
-.statusrow{display:flex;align-items:center;justify-content:center;gap:8px}
-.badge{padding:6px 14px;border-radius:20px;background:#eee;font-weight:bold}
-.badge.run{background:#FEF3C7}.badge.pause{background:#FDE68A}.badge.done{background:#D1FAE5}
-.eilat{padding:6px 12px;border-radius:20px;border:2px solid #0284c7;background:#fff;color:#0284c7;font-weight:bold;cursor:pointer}
-.eilat.on{background:#0284c7;color:#fff}
-.big{font-size:34px;font-weight:900;text-align:center;margin:8px 0}
-.grid2{display:flex;gap:8px} .grid2>div{flex:1;background:#FFF7CC;border-radius:10px;padding:8px;text-align:center}
-.grid2 small{color:#4B5563} .grid2 b{font-size:18px}
-.btns{display:flex;gap:8px;margin-top:10px} .btns button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
-.start{background:#FFD400} .pause{background:#e5e7eb} .finish{background:#111827;color:#fff} .gps{background:#fff;border:1px solid #ccc}
-label{display:block;margin:10px 0 4px;font-weight:bold;font-size:14px}
-input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;background:#fff;color:#374151}
-.tariffs{display:flex;gap:6px} .tariffs button{flex:1;padding:10px;border:1px solid #d1d5db;border-radius:10px;background:#eee;cursor:pointer;font-weight:bold;color:#4B5563}
-.tariffs button.on{background:#d1d5db;color:#374151;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
-.extra{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #eee;font-size:14px}
-.total{font-size:26px;font-weight:900;text-align:center;margin:10px 0}
-.small{font-size:12px;color:#6b7280;text-align:center}
-.wa{width:100%;padding:13px;background:#25D366;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-</style>
-</head>
-<body>
-<div class="top">
-<div class="logo">L AI</div>
-<h1 id="h1">מחשבון מונית - תעריף 2027</h1>
-<div class="sub" id="hsub">מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב</div>
-
-<div class="langs">
-<button id="lg-he" class="on" onclick="setLang('he')">עברית</button>
-<button id="lg-ar" onclick="setLang('ar')">العربية</button>
-<button id="lg-en" onclick="setLang('en')">English</button>
-</div>
-
-<div class="card">
-<h2 id="t-smart">מונה חכם</h2>
-<div class="statusrow">
-<button id="eilat-smart" class="eilat" onclick="toggleEilat('smart')">אילת - ללא מע״מ</button>
-<span class="badge" id="status">מוכן</span>
-<span class="badge" id="tariff-now">תעריף 1</span>
-</div>
-<div class="big" id="meter-price">0.00 ₪</div>
-<div class="grid2">
-<div><small id="l-time">זמן</small><br><b id="meter-time">00:00:00</b></div>
-<div><small id="l-dist">מרחק</small><br><b id="meter-dist">0.0 ק״מ</b></div>
-<div><small id="l-wait">המתנה</small><br><b id="meter-wait">00:00</b></div>
-</div>
-<div class="small" id="gps-note">GPS נותן מיקום בלבד, השעה היא שעון ישראל. התעריף מתחלף בדיוק ב-:00:00. תעריף 3 מסתיים ב-06:00:00.</div>
-<div class="btns">
-<button class="start" id="btn-start" onclick="startTrip()">התחל נסיעה</button>
-<button class="pause" onclick="pauseTrip()">השהה</button>
-<button class="finish" onclick="finishTrip()">סיום</button>
-</div>
-<button class="gps" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;cursor:pointer" onclick="enableGPS()">הפעל GPS למרחק</button>
-</div>
-
-<div class="card">
-<h2 id="t-calc">מחשבון מחיר מוסכם</h2>
-<label id="l-from">עיר מוצא</label>
-<input id="from" list="cities" placeholder="">
-<label id="l-to">עיר יעד</label>
-<input id="to" list="cities" placeholder="">
-<datalist id="cities"></datalist>
-<div class="grid2" style="background:none">
-<div style="text-align:right"><label id="l-date">תאריך</label><input type="date" id="date"></div>
-<div style="text-align:right"><label id="l-hour">שעה</label><input type="time" id="hour"></div>
-</div>
-<div class="grid2" style="background:none">
-<div style="text-align:right"><label id="l-pass">נוסעים עד 19</label><select id="pass"></select></div>
-<div style="text-align:right"><label id="l-bags">מזוודות</label><select id="bags"></select></div>
-</div>
-<label id="l-tariff">תעריף</label>
-<div class="tariffs">
-<button id="tf1" class="on" onclick="setTariff(1)">1</button>
-<button id="tf2" onclick="setTariff(2)">2</button>
-<button id="tf3" onclick="setTariff(3)">3 - סופ״ש</button>
-<button id="eilat-calc" class="eilat" style="flex:1.2" onclick="toggleEilat('calc')">אילת</button>
-</div>
-
-<div style="margin-top:12px">
-<b id="l-extra">תוספות</b>
-<div class="extra"><span>שיחת טלפון - הזמנה</span><span><input type="checkbox" id="ex-phone" onchange="recalc()"> 5.78 ₪</span></div>
-<div class="extra"><span>מנתב״ג - כולל אגרת נמל ומעקב טיסה</span><span><input type="checkbox" id="ex-natbag" onchange="recalc()"> 5.00 ₪ + 20 ₪</span></div>
-<div class="extra"><span>רמון / חיפה</span><span><input type="checkbox" id="ex-ramon" onchange="recalc()"> 2.00 ₪</span></div>
-<div class="extra"><span>כביש 6 מלא</span><span><input type="checkbox" id="ex-h6" onchange="recalc()"> 19.48 ₪</span></div>
-<div class="extra"><span>כביש 6 מקטע 18</span><span><input type="checkbox" id="ex-h6s" onchange="recalc()"> 7.48 ₪</span></div>
-<div class="extra"><span>מנהרות הכרמל - כיוון אחד</span><span><input type="checkbox" id="ex-c1" onchange="recalc()"> 11.59 ₪</span></div>
-<div class="extra"><span>מנהרות הכרמל - הלוך ושוב</span><span><input type="checkbox" id="ex-c2" onchange="recalc()"> 23.18 ₪</span></div>
-<div class="extra"><span>כיסא תינוק / סלקל</span><span><input type="checkbox" id="ex-baby" onchange="recalc()"> 60 ₪</span></div>
-<div class="extra"><span>בוסטר</span><span><input type="checkbox" id="ex-boost" onchange="recalc()"> 40 ₪</span></div>
-<div class="extra"><span>סטיישן - 4 מזוודות אוטומטי</span><span id="st-note">+20 ₪</span></div>
-</div>
-
-<label id="l-tip">טיפ</label>
-<div class="grid2" style="background:none">
-<div style="text-align:right"><small>טיפ לפי %</small><input type="number" id="tip-p" placeholder="" oninput="recalc()"></div>
-<div style="text-align:right"><small>טיפ לפי ₪</small><input type="number" id="tip-s" placeholder="" oninput="recalc()"></div>
-</div>
-
-<div class="total" id="calc-total">— ₪</div>
-<div class="small" id="calc-detail"></div>
-<div class="small" id="eilat-note" style="display:none;color:#0284c7">אילת - ללא מע״מ. חיסכון במע״מ מוצג במחיר.</div>
-<button class="calc wa" onclick="calcPrice();recalc()" id="btn-calc">חשב מחיר</button>
-<button class="wa" onclick="book()">הזמנה ב-WhatsApp</button>
-<div class="small" style="margin-top:10px">טלפון להזמנות: 050-8688825 • loai_the_1st@hotmail.com • ח.פ. 036378644 • Loaitaxi.com<br>חישוב ממרכז העיר למרכז העיר בממוצע, בלי כתובת מדויקת.</div>
-</div>
-</div>
-
-<script>
-const CITIES={ "ירושלים":[31.7683,35.2137],"תל אביב-יפו":[32.0853,34.7818],"תל אביב":[32.0853,34.7818],"חיפה":[32.794,34.9896],"ראשון לציון":[31.973,34.7925],"פתח תקווה":[32.087,34.887],"אשדוד":[31.8014,34.6435],"נתניה":[32.3215,34.8532],"באר שבע":[31.2518,34.7913],"חולון":[32.015,34.787],"בני ברק":[32.087,34.833],"רמת גן":[32.082,34.81],"אשקלון":[31.6693,34.5715],"רחובות":[31.8947,34.8113],"בת ים":[32.017,34.745],"הרצליה":[32.166,34.824],"כפר סבא":[32.174,34.906],"רעננה":[32.183,34.871],"מודיעין":[31.898,35.006],"נהריה":[33.005,35.097],"עכו":[32.923,35.07],"אילת":[29.558,34.948],"טבריה":[32.792,35.542],"צפת":[32.964,35.495],"נצרת":[32.702,35.297],"עפולה":[32.609,35.29],"דימונה":[31.066,35.033],"לוד":[31.95,34.9],"רמלה":[31.925,34.866],"יבנה":[31.919,34.738],"נס ציונה":[31.929,34.8],"גבעתיים":[32.071,34.81],"קריית אונו":[32.06,34.888],"קריית גת":[31.608,34.77],"כרמיאל":[32.916,35.301],"ערד":[31.26,35.194],"נמל התעופה בן גוריון":[32.009,34.886],"נתב״ג":[32.009,34.886],"אופקים":[31.312,34.621],"שדרות":[31.524,34.596],"נתיבות":[31.419,34.595],"רהט":[31.394,34.911] };
-const FIXED={"חיפה":480,"תל אביב-יפו":170,"תל אביב":170,"בת ים":160,"חולון":155,"פתח תקווה":160,"נתניה":280,"ירושלים":290,"באר שבע":450,"אשדוד":240,"ראשון לציון":150,"רחובות":140,"רמת גן":160,"הרצליה":190,"כפר סבא":200,"רעננה":200,"אשקלון":300,"טבריה":480,"צפת":520,"אילת":1200};
-const dl=document.getElementById('cities'); Object.keys(CITIES).forEach(c=>{let o=document.createElement('option');o.value=c;dl.appendChild(o);});
-const ps=document.getElementById('pass'); for(let i=1;i<=19;i++){let o=document.createElement('option');o.value=i;o.textContent=i;ps.appendChild(o);}
-const bg=document.getElementById('bags'); for(let i=0;i<=10;i++){let o=document.createElement('option');o.value=i;o.textContent=i;bg.appendChild(o);}
-let tariff=1, eilatSmart=false, eilatCalc=false, running=false, paused=false, startTs=0, elapsed=0, distKm=0, lastPos=null, waitSec=0, timerInt=null, basePrice=0;
-function israelNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})); }
-function autoTariff(){ let d=israelNow(); let day=d.getDay(), h=d.getHours(); let t=1; if(day===6) t=3; else if(day===5 && h>=16) t=3; else if(day===0 && h<6) t=3; else if(h>=21||h<5.5) t=2; return t; }
-function updateTariffLabel(){ let t=autoTariff(); document.getElementById('tariff-now').textContent='תעריף '+t+(t===3?' - סופ״ש':''); }
-setInterval(updateTariffLabel,1000); updateTariffLabel();
-function setTariff(n){ tariff=n; document.querySelectorAll('.tariffs button').forEach(b=>b.classList.remove('on')); document.getElementById('tf'+n).classList.add('on'); recalc(); }
-function toggleEilat(which){ if(which==='smart'){ eilatSmart=!eilatSmart; document.getElementById('eilat-smart').classList.toggle('on',eilatSmart); } else { eilatCalc=!eilatCalc; document.getElementById('eilat-calc').classList.toggle('on',eilatCalc); document.getElementById('eilat-note').style.display=eilatCalc?'block':'none'; } recalc(); updateMeter(); }
-function hav(a,b){ const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180; const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
-function round5(n){ return Math.ceil(n/5)*5; }
-function fmt(s){ let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
-function startTrip(){ if(running&&!paused) return; if(paused){ startTs=Date.now()-(elapsed*1000); paused=false; } else { elapsed=0; distKm=0; waitSec=0; startTs=Date.now(); } running=true; document.getElementById('status').textContent='בנסיעה'; document.getElementById('status').className='badge run'; if(timerInt) clearInterval(timerInt); timerInt=setInterval(tick,1000); }
-function pauseTrip(){ if(!running) return; paused=true; running=false; document.getElementById('status').textContent='מושהה'; document.getElementById('status').className='badge pause'; clearInterval(timerInt); }
-function finishTrip(){ running=false; paused=false; clearInterval(timerInt); document.getElementById('status').textContent='הסתיימה'; document.getElementById('status').className='badge done'; }
-function tick(){ if(!running) return; elapsed=Math.floor((Date.now()-startTs)/1000); document.getElementById('meter-time').textContent=fmt(elapsed); updateMeter(); }
-function updateMeter(){ let t=autoTariff(); let perKm=t===1?5.6:t===2?6.8:7.9; let open=12.5; let price=open+distKm*perKm+ (waitSec/60)*1.4; if(eilatSmart) price=price/1.18; document.getElementById('meter-price').textContent=price.toFixed(2)+' ₪'; document.getElementById('meter-dist').textContent=distKm.toFixed(1)+' ק״מ'; }
-function enableGPS(){ if(!navigator.geolocation){ alert('אין GPS'); return; } navigator.geolocation.watchPosition(p=>{ let cur=[p.coords.latitude,p.coords.longitude]; if(lastPos){ let d=hav(lastPos,cur); if(p.coords.speed!=null && p.coords.speed<1) waitSec+=1; else distKm+=d; } lastPos=cur; document.getElementById('meter-wait').textContent=fmt(waitSec); updateMeter(); },()=>alert('אישור GPS נדרש'),{enableHighAccuracy:true}); alert('GPS הופעל - מיקום בלבד, השעה היא שעון ישראל'); }
-function calcPrice(){
- let f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();
- if(!CITIES[f]||!CITIES[t]){ alert('תבחר עיר מהרשימה'); return 0; }
- let dist=hav(CITIES[f],CITIES[t]); let price;
- if((t.includes('בן גוריון')||t.includes('נתב'))&&FIXED[f]) price=FIXED[f];
- else if((f.includes('בן גוריון')||f.includes('נתב'))&&FIXED[t]) price=FIXED[t];
- else price=round5(110+dist*3.2);
- let bags=parseInt(document.getElementById('bags').value||0);
- if(bags===4) price+=20; if(bags>4) price+=60;
- let pass=parseInt(document.getElementById('pass').value||1);
- if(pass>=5) price+=80;
- document.getElementById('calc-detail').textContent='מרחק ממוצע מרכז למרכז: '+dist.toFixed(1)+' ק״מ • '+f+' -> '+t;
- return price;
+<html lang="en">
+<head><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
+[data-safe-area-inset-root]::before {
+  background: inherit;
+  content: "";
+  height: var(--safe-area-inset-top, 0px);
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: fixed;
+  z-index: 2147483647;
 }
-function recalc(){
- let base=calcPrice(); if(!base) return;
- let extra=0;
- if(document.getElementById('ex-phone').checked) extra+=5.78;
- if(document.getElementById('ex-natbag').checked) extra+=25;
- if(document.getElementById('ex-ramon').checked) extra+=2;
- if(document.getElementById('ex-h6').checked) extra+=19.48;
- if(document.getElementById('ex-h6s').checked) extra+=7.48;
- if(document.getElementById('ex-c1').checked) extra+=11.59;
- if(document.getElementById('ex-c2').checked) extra+=23.18;
- if(document.getElementById('ex-baby').checked) extra+=60;
- if(document.getElementById('ex-boost').checked) extra+=40;
- let total=base+extra;
- let tp=parseFloat(document.getElementById('tip-p').value||0), ts=parseFloat(document.getElementById('tip-s').value||0);
- if(tp) total+= total*tp/100; if(ts) total+=ts;
- if(eilatCalc){ let before=total; total=total/1.18; document.getElementById('calc-detail').textContent+=' • חיסכון מע״מ אילת: '+(before-total).toFixed(2)+' ₪'; }
- total=round5(total);
- document.getElementById('calc-total').textContent=total+' ₪';
-}
-function book(){ let f=document.getElementById('from').value, t=document.getElementById('to').value, p=document.getElementById('calc-total').textContent; let msg=encodeURIComponent('היי, רוצה להזמין מונית מ-'+f+' ל-'+t+' מחיר: '+p); window.open('https://wa.me/972508688825?text='+msg,'_blank'); }
-function setLang(l){
- document.documentElement.dir=(l==='en')?'ltr':'rtl';
- document.getElementById('lg-he').className=l==='he'?'on':''; document.getElementById('lg-ar').className=l==='ar'?'on':''; document.getElementById('lg-en').className=l==='en'?'on':'';
- if(l==='he'){ document.getElementById('h1').textContent='מחשבון מונית - תעריף 2027'; document.getElementById('t-smart').textContent='מונה חכם'; document.getElementById('t-calc').textContent='מחשבון מחיר מוסכם'; document.getElementById('btn-calc').textContent='חשב מחיר'; }
- if(l==='ar'){ document.getElementById('h1').textContent='حاسبة تاكسي - تعريفة 2027'; document.getElementById('t-smart').textContent='عداد ذكي'; document.getElementById('t-calc').textContent='حاسبة سعر متفق عليه'; document.getElementById('btn-calc').textContent='احسب السعر'; }
- if(l==='en'){ document.getElementById('h1').textContent='Taxi Calculator - Fare 2027'; document.getElementById('t-smart').textContent='Smart Meter'; document.getElementById('t-calc').textContent='Agreed Fare Calculator'; document.getElementById('btn-calc').textContent='Calculate fare'; }
-}
-document.getElementById('from').addEventListener('change',recalc);
-document.getElementById('to').addEventListener('change',recalc);
-document.getElementById('bags').addEventListener('change',recalc);
-document.getElementById('pass').addEventListener('change',recalc);
-</script>
-</body>
-</html>
+</style><script data-metaai-safe-area-runtime>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const rawInset = params.get('top_inset_px');
+  const parsedInset = rawInset !== null && /^\d+$/.test(rawInset)
+    ? Number(rawInset)
+    : 0;
+  const topInset = params.get('has_top_banner') === '1'
+    ? Math.min(parsedInset, 256)
+    : 0;
+  document.documentElement.style.setProperty('--safe-area-inset-top', `${topInset}px`);
+  document.documentElement.style.setProperty('--safe-area-scroll-padding-top', `${topInset}px`);
+
+  function observeNavigation() {
+    const root = document.getElementById('root');
+    if (root === null) return;
+    const observed = new Set();
+    let scheduled = false;
+
+    function syncScrollPadding() {
+      const elements = new Set(root.querySelectorAll('[data-safe-area-sticky-top]'));
+      for (const element of observed) {
+        if (!elements.has(element)) {
+          resizeObserver.unobserve(element);
+          observed.delete(element);
+        }
+      }
+      for (const element of elements) {
+        if (!observed.has(element)) {
+          resizeObserver.observe(element);
+          observed.add(element);
+        }
+      }
+      let padding = topInset;
+      for (const element of elements) {
+        const style = window.getComputedStyle(element);
+        if (style.position !== 'sticky' && style.position !== 'fixed') continue;
+        const top = Number.parseFloat(style.top);
+        if (Number.isFinite(top)) {
+          padding = Math.max(padding, top + element.getBoundingClientRect().height);
+        }
+      }
+      document.documentElement.style.setProperty(
+        '--safe-area-scroll-padding-top', `${Math.ceil(padding)}px`,
+      );
+    }
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      queueMicrotask(() => {
+        scheduled = false;
+        syncScrollPadding();
+      });
+    }
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const mutationObserver = new MutationObserver(scheduleUpdate);
+    mutationObserver.observe(root, {
+      attributeFilter: ['class', 'data-safe-area-sticky-top', 'hidden', 'style'],
+      attributes: true,
+      childList: true,
+      subtree: true,
+    });
+    window.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', observeNavigation, {once: true});
+  } else {
+    observeNavigation();
+  }
+})();
+</script><script data-metaai-records-guard>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+
+// When the records API rejects a write because the app is at its record
+// limit, this page answers the next writes itself with the same rejection.
+// The answers come after a delay, under an exponential backoff, and one probe
+// write goes to the network per backoff window. A new record that the API
+// accepts, or a delete that removes a record, ends the backoff. The backoff
+// also ends when a write comes 60 s or more after the last window, and no probe
+// from the last 60 s is in flight. The state is in memory only.
+//
+// The compiled-HTML contract checks (`stateful_crud_contract.rs` and
+// `stateful_hosted_release.rs`) read this file as part of the app. So it must
+// not contain a quoted records action, a browser storage API, the JSON request
+// header or encoder, a quoted POST method, a collection argument, or a name
+// bound to a quoted word. It must also not call a network function with a
+// quoted URL.
+(() => {
+  const nativeFetch = window.fetch;
+  if (typeof nativeFetch !== 'function') return;
+  const NativeRequest = window.Request;
+  const NativeResponse = window.Response;
+  const NativeURL = window.URL;
+  const NativePromise = window.Promise;
+  const parseJson = JSON.parse;
+  const reflectApply = Reflect.apply;
+  const startTimer = window.setTimeout.bind(window);
+  const stopTimer = window.clearTimeout.bind(window);
+  const monotonicNow = window.performance.now.bind(window.performance);
+
+  const CAPACITY_STATUS = 409;
+  const CAPACITY_BODY = '{"error":"artifact record limit reached"}';
+  const FIRST_WINDOW_MS = 1000;
+  const MAX_WINDOW_MS = 60000;
+  const LOCAL_ANSWER_DELAY_MS = 500;
+  const MAX_TRACKED_RECORDS = 2048;
+  const actionName = operation => ['records', operation].join('.');
+  const CREATE = actionName('create');
+  const PUT = actionName('put');
+  const GET = actionName('get');
+  const LIST = actionName('list');
+  const DELETE = actionName('delete');
+  const OBSERVED_ACTIONS = [CREATE, PUT, GET, LIST, DELETE];
+  const POST_METHOD = ['PO', 'ST'].join('');
+  const LOCAL_HEADERS = [
+    [['content', 'type'].join('-'), ['application', 'json'].join('/') + '; charset=utf-8'],
+    ['cache-control', 'no-store'],
+    ['x-metaai-records-guard', 'capacity'],
+  ];
+
+  // `epoch` changes when a window opens or closes. A rejected or accepted write
+  // that was sent in an earlier epoch does not change the window, so the writes
+  // that were in flight when the limit was reached count as one rejection.
+  let streak = 0;
+  let windowEndsAt = 0;
+  let epoch = 0;
+  let activeProbe = null;
+  const knownIds = new Set();
+  const knownKeys = new Map();
+
+  function recordKey(collection, value) {
+    return `${collection}\n${value}`;
+  }
+
+  function rememberId(collection, id) {
+    if (typeof id !== 'string') return;
+    const key = recordKey(collection, id);
+    knownIds.delete(key);
+    knownIds.add(key);
+    if (knownIds.size > MAX_TRACKED_RECORDS) knownIds.delete(knownIds.values().next().value);
+  }
+
+  // `savedId` is null when the outcome of the write is unknown. Then the key
+  // keeps the id that an earlier answer saved.
+  function rememberIdempotencyKey(collection, idempotencyKey, savedId) {
+    if (typeof idempotencyKey !== 'string') return;
+    const key = recordKey(collection, idempotencyKey);
+    const id = savedId ?? knownKeys.get(key) ?? null;
+    knownKeys.delete(key);
+    knownKeys.set(key, id);
+    if (knownKeys.size > MAX_TRACKED_RECORDS) knownKeys.delete(knownKeys.keys().next().value);
+  }
+
+  function forgetRecord(savedId) {
+    knownIds.delete(savedId);
+    for (const [idempotencyKey, keySavedId] of knownKeys) {
+      if (keySavedId === savedId) knownKeys.delete(idempotencyKey);
+    }
+  }
+
+  function forgetId(collection, id) {
+    if (typeof id === 'string') forgetRecord(recordKey(collection, id));
+  }
+
+  function targetsActions(input, init) {
+    const isRequest = input instanceof NativeRequest;
+    const method = init?.method ?? (isRequest ? input.method : 'GET');
+    if (String(method).toUpperCase() !== POST_METHOD) return false;
+    const base = window.location.href;
+    const url = isRequest ? input.url : String(input);
+    return new NativeURL(url, base).href === new NativeURL('actions', base).href;
+  }
+
+  // Returns the body text, a promise of it for a Request body, or null when
+  // the body cannot be JSON text.
+  function requestBody(input, init) {
+    const body = init?.body;
+    if (body !== undefined && body !== null) return typeof body === 'string' ? body : null;
+    return input instanceof NativeRequest ? input.clone().text() : null;
+  }
+
+  function requestSignal(input, init) {
+    if (init !== undefined && init !== null && init.signal !== undefined) return init.signal;
+    return input instanceof NativeRequest ? input.signal : null;
+  }
+
+  function parseAction(text) {
+    let payload;
+    try {
+      payload = parseJson(text);
+    } catch {
+      return null;
+    }
+    if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) return null;
+    const name = payload.action;
+    if (!OBSERVED_ACTIONS.includes(name)) return null;
+    const args = payload.args ?? {};
+    if (typeof args !== 'object' || Array.isArray(args)) return null;
+    const collection = args.collection ?? 'items';
+    if (typeof collection !== 'string') return null;
+    return {name, args, collection};
+  }
+
+  function isWrite(action) {
+    return action.name === CREATE || action.name === PUT;
+  }
+
+  // The records API accepts these writes at the limit when their record
+  // exists: a create that replays a known idempotency key, and a put to a known
+  // record. A key or id is known when this page saw its record saved, or sent
+  // it in a write whose outcome is unknown.
+  function mayStillSucceed(action) {
+    if (action.name === CREATE) {
+      const idempotencyKey = action.args.idempotency_key;
+      return typeof idempotencyKey === 'string'
+        && knownKeys.has(recordKey(action.collection, idempotencyKey));
+    }
+    const id = action.args.id;
+    return typeof id === 'string' && knownIds.has(recordKey(action.collection, id));
+  }
+
+  function rememberUnknownOutcome(action) {
+    if (action.name === CREATE) {
+      rememberIdempotencyKey(action.collection, action.args.idempotency_key, null);
+    } else {
+      rememberId(action.collection, action.args.id);
+    }
+  }
+
+  // The API rejects a known key or id for capacity only when its record does
+  // not exist.
+  function revokeExemption(action) {
+    if (action.name === PUT) {
+      forgetId(action.collection, action.args.id);
+      return;
+    }
+    const key = recordKey(action.collection, action.args.idempotency_key);
+    const savedId = knownKeys.get(key);
+    knownKeys.delete(key);
+    if (typeof savedId === 'string') forgetRecord(savedId);
+  }
+
+  // A probe that never settles stops holding writes back after the longest
+  // window.
+  function windowIsOpen(time) {
+    if (time < windowEndsAt) return true;
+    return activeProbe !== null && time - activeProbe.startedAt < MAX_WINDOW_MS;
+  }
+
+  function openWindow(sentEpoch) {
+    if (sentEpoch !== epoch) return;
+    streak += 1;
+    windowEndsAt = monotonicNow() + Math.min(MAX_WINDOW_MS, FIRST_WINDOW_MS * 2 ** (streak - 1));
+    epoch += 1;
+  }
+
+  function closeWindow() {
+    if (streak === 0) return;
+    streak = 0;
+    windowEndsAt = 0;
+    activeProbe = null;
+    epoch += 1;
+  }
+
+  // The delay keeps an awaited retry loop from running on every microtask.
+  function answerLocally(signal) {
+    return new NativePromise((resolve, reject) => {
+      if (signal?.aborted) {
+        reject(signal.reason);
+        return;
+      }
+      let timer = 0;
+      const abort = () => {
+        stopTimer(timer);
+        reject(signal.reason);
+      };
+      timer = startTimer(() => {
+        signal?.removeEventListener('abort', abort);
+        resolve(new NativeResponse(CAPACITY_BODY, {status: CAPACITY_STATUS, headers: LOCAL_HEADERS}));
+      }, LOCAL_ANSWER_DELAY_MS);
+      signal?.addEventListener('abort', abort, {once: true});
+    });
+  }
+
+  function responseData(text) {
+    try {
+      const payload = parseJson(text);
+      return payload !== null && typeof payload === 'object' ? payload.data : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  function track(action, data) {
+    const collection = action.collection;
+    switch (action.name) {
+      case LIST:
+        if (Array.isArray(data?.records)) {
+          for (const record of data.records) rememberId(collection, record?.id);
+        }
+        return;
+      case DELETE:
+        if (data === true) {
+          forgetId(collection, action.args.id);
+          closeWindow();
+        }
+        return;
+      case CREATE:
+        if (typeof data?.id === 'string') {
+          rememberIdempotencyKey(collection, action.args.idempotency_key, recordKey(collection, data.id));
+        }
+        rememberId(collection, data?.id);
+        return;
+      default:
+        rememberId(collection, data?.id);
+    }
+  }
+
+  async function observe(action, response, sent) {
+    try {
+      const status = response.status;
+      const succeeded = status >= 200 && status < 300;
+      // A write that the API accepts only below the limit proves free space.
+      if (succeeded && isWrite(action) && !sent.mayStillSucceed && sent.epoch === epoch) {
+        closeWindow();
+      }
+      const capacityCandidate = status === CAPACITY_STATUS && isWrite(action);
+      if (!succeeded && !capacityCandidate) return;
+      const text = await response.clone().text();
+      if (succeeded) {
+        track(action, responseData(text));
+      } else if (text === CAPACITY_BODY) {
+        if (sent.mayStillSucceed) revokeExemption(action);
+        openWindow(sent.epoch);
+      }
+    } finally {
+      if (sent.probe !== null && activeProbe === sent.probe) activeProbe = null;
+    }
+  }
+
+  function handle(action, send, signal) {
+    if (action === null) return send();
+    const sent = {epoch, mayStillSucceed: false, probe: null};
+    if (isWrite(action)) {
+      sent.mayStillSucceed = mayStillSucceed(action);
+      if (streak > 0 && !sent.mayStillSucceed) {
+        const time = monotonicNow();
+        if (windowIsOpen(time)) return answerLocally(signal);
+        if (time - windowEndsAt < MAX_WINDOW_MS) {
+          activeProbe = {startedAt: time};
+          sent.probe = activeProbe;
+        } else {
+          // Another client or the agent can free space where this page cannot
+          // see it. So after a quiet period the write goes out as a normal write.
+          closeWindow();
+          sent.epoch = epoch;
+        }
+      }
+    }
+    return send().then(
+      response => observe(action, response, sent).then(() => response, () => response),
+      error => {
+        if (sent.probe !== null && activeProbe === sent.probe) activeProbe = null;
+        // A write that fails or is aborted after it is sent can still save its
+        // record.
+        if (isWrite(action)) rememberUnknownOutcome(action);
+        throw error;
+      },
+    );
+  }
+
+  function guardedFetch(input, init) {
+    const self = this;
+    const args = arguments;
+    const send = () => reflectApply(nativeFetch, self, args);
+    let body;
+    let signal;
+    try {
+      if (!targetsActions(input, init)) return send();
+      body = requestBody(input, init);
+      signal = requestSignal(input, init);
+    } catch {
+      return send();
+    }
+    if (body === null) return send();
+    if (typeof body === 'string') return handle(parseAction(body), send, signal);
+    return body.then(text => handle(parseAction(text), send, signal), () => send());
+  }
+
+  try {
+    window.fetch = guardedFetch;
+  } catch {
+    // A page that made the network function read-only keeps its own function.
+  }
+})();
+</script><script data-metaai-app-links>(()=>{var at=Object.defineProperty;var r=(t,n)=>at(t,"name",{value:n,configurable:!0});(()=>{const t=window.open,n=window.fetch,o=HTMLAnchorElement.prototype.click,i=window.Worker,l=window.AbortController,a=URL.createObjectURL.bind(URL),c=Event.prototype.preventDefault,f=Event.prototype.stopPropagation,p=Event.prototype.stopImmediatePropagation,P=Object.getOwnPropertyDescriptor(Event.prototype,"defaultPrevented").get,k=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble"),u="/__metaai/blobs/",C="/assets/_metaai/pdfjs-5.4.296/",M=100,L=16777216,y=32*1024*1024,h=4e3,g=new WeakMap,A=new WeakSet,d=[];let s=null,x=null,w=null,m=null,b=null;function v(t){if(typeof t!="string"||t.trim()==="")return null;let e;try{e=new URL(t,document.baseURI)}catch{return null}return(e.protocol==="http:"||e.protocol==="https:")&&e.origin===window.location.origin?e:null}r(v,"sameAppUrl");function $(t){const e=t.trim(),n=e.toLowerCase();return n===""||n==="_self"||n==="_parent"||n==="_top"?!1:![...document.getElementsByName(e)].some(t=>/^(IFRAME|OBJECT|EMBED)$/.test(t.tagName))}r($,"opensNewContext");function H(t){return/^\/(__metaai|api|assets)\//.test(t.pathname)}r(H,"isFileRoute");function I(t){const e=new URL(window.location.href);return t.hash!==""&&!/^#!?\//.test(t.hash)&&t.pathname===e.pathname&&t.search===e.search}r(I,"samePage");function N(t){return(t.querySelector("img[alt]")?.getAttribute("alt")||t.getAttribute("aria-label")||t.textContent||"").trim().slice(0,200)}r(N,"labelFor");function E(t,e){const n=document.createElement(t);return n.style.cssText=e,n}r(E,"styled");function B(t){const e=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),t=>t.charCodeAt(0));return new TextDecoder("utf-8",{fatal:!0}).decode(e)}r(B,"textOf");function W(t){let e={disposition:t.searchParams.get("disposition")};try{const n=t.searchParams.get("token");n&&t.pathname.startsWith(u)&&(e=JSON.parse(B(n.split(".")[0]))||e)}catch{}return e.disposition==="attachment"}r(W,"isAttachment");function _(){try{const t=document.querySelectorAll(":modal");return t[t.length-1]||document.body}catch{return document.body}}r(_,"layerHost");function z(t,e){m===null&&(m=E("div","position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"),m.setAttribute("role","status"),m.setAttribute("data-metaai-link-status","")),m.parentNode!==e&&e.append(m);const n=m;n.textContent="",window.setTimeout(()=>{n.textContent=t},100)}r(z,"announce");function V(){x?.remove();const t=_();w?.isConnected||(w=document.createElement("style"),w.textContent="[data-metaai-link-note]::backdrop{display:none!important;background:none!important;backdrop-filter:none!important}",(document.head||document.documentElement).append(w));const e="This app cannot open its pages in a new tab.",n=E("div","position:fixed;inset:auto 16px calc(var(--safe-area-inset-bottom, 0px) + 24px);z-index:2147483647;box-sizing:border-box;width:auto;height:auto;max-width:360px;margin:0 auto;padding:12px 16px;border:0;border-radius:10px;background:rgba(17,17,17,0.92);color:#fff;font:400 14px/1.4 system-ui,sans-serif;text-align:center;overflow:visible;pointer-events:none;");n.setAttribute("data-metaai-link-note",""),n.setAttribute("aria-hidden","true"),n.textContent=e;const o=typeof n.showPopover=="function";o&&n.setAttribute("popover","manual"),t.append(n),o&&n.showPopover(),x=n,z(e,t),window.setTimeout(()=>{n.remove(),x===n&&(x=null)},h)}r(V,"showNote");function q(t){for(const e of t)if(!(!(e instanceof Element)||e===document.body||!e.isConnected||typeof e.focus!="function")&&(e.focus({preventScroll:!0}),document.activeElement===e))return}r(q,"focusBack");function R(){if(s===null)return;const{root:t,opener:e,before:n,release:o}=s;s=null,t.open&&t.close(),t.remove();try{o?.()}catch{}q([e,n,...d.slice().reverse()])}r(R,"closeViewer");function T(t){const e=E("p","margin:0;font:400 15px/1.4 system-ui,sans-serif;text-align:center;");return e.textContent=t,e}r(T,"viewerMessage");function U(t){const e=Math.min(t.length-4,1024);for(let n=0;n<e;n++)if(t[n]===37&&t[n+1]===80&&t[n+2]===68&&t[n+3]===70&&t[n+4]===45)return!0;return!1}r(U,"isPdf");function j(t,e){const n=new Uint8Array(e);let o=0;for(const e of t)n.set(e,o),o+=e.length;return n}r(j,"joined");async function K(t){if(!t.body){const e=new Uint8Array(await t.arrayBuffer());if(e.length>y)throw new Error("The file is too large to show.");return U(e)?e:null}const e=t.body.getReader(),n=[];let o=0,i=!1;for(;;){const{done:t,value:l}=await e.read();if(t)break;if(n.push(l),o+=l.length,o>y)throw e.cancel().catch(()=>{}),new Error("The file is too large to show.");if(!i&&o>=1028){if(!U(j(n,o)))return e.cancel().catch(()=>{}),null;i=!0}}const l=j(n,o);return i||U(l)?l:null}r(K,"pdfBytes");f
