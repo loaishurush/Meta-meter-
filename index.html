@@ -3,102 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loaitaxi - מחשבון מונית</title>
+<title>מחשבון מונית - תעריף 2027</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:20px;color:#222;text-align:center}
-.logo{width:90px;height:90px;background:#000;color:#FFD400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;margin:0 auto 4px;border:3px solid #FFD400}
-h1{margin:4px 0;font-size:22px}
-.sub{color:#555;margin-bottom:20px}
-.box{max-width:520px;margin:0 auto;background:#FFF8E1;border:1px solid #FFD400;border-radius:14px;padding:18px;text-align:right}
-label{display:block;margin:14px 0 5px;font-weight:bold}
-input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
-.row{display:flex;gap:10px}.row>div{flex:1}
-button.calc{width:100%;margin-top:18px;padding:14px;background:#FFD400;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
-.result{margin-top:16px;background:#fff;border:1px dashed #999;border-radius:10px;padding:12px;display:none}
-.price{font-size:28px;font-weight:900}
-.lang{margin-bottom:12px} .lang button{padding:7px 12px;border-radius:20px;border:1px solid #ccc;background:#eee;cursor:pointer;margin:0 3px}
-.lang button.active{background:#ddd}
-small{color:#666}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f6f6f6;margin:0;padding:12px;color:#374151}
+.top{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:16px}
+.logo{width:88px;height:88px;background:#000;color:#FFD400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto;border:3px solid #FFD400}
+h1{text-align:center;font-size:22px;margin:2px 0 0;color:#374151;line-height:1.4}
+.sub{text-align:center;color:#4B5563;font-size:14px;margin:4px 0 10px}
+.langs{display:flex;justify-content:center;gap:8px;margin:8px 0 12px}
+.langs button{padding:8px 18px;border-radius:20px;border:1px solid #d1d5db;background:#e5e7eb;color:#4B5563;cursor:pointer;font-weight:bold}
+.langs button.on{background:#d1d5db;color:#374151;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.card{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-top:12px;background:#fff}
+.card h2{font-size:17px;margin:0 0 8px;text-align:center}
+.statusrow{display:flex;align-items:center;justify-content:center;gap:8px}
+.badge{padding:6px 14px;border-radius:20px;background:#eee;font-weight:bold}
+.badge.run{background:#FEF3C7}.badge.pause{background:#FDE68A}.badge.done{background:#D1FAE5}
+.eilat{padding:6px 12px;border-radius:20px;border:2px solid #0284c7;background:#fff;color:#0284c7;font-weight:bold;cursor:pointer}
+.eilat.on{background:#0284c7;color:#fff}
+.big{font-size:34px;font-weight:900;text-align:center;margin:8px 0}
+.grid2{display:flex;gap:8px} .grid2>div{flex:1;background:#FFF7CC;border-radius:10px;padding:8px;text-align:center}
+.grid2 small{color:#4B5563} .grid2 b{font-size:18px}
+.btns{display:flex;gap:8px;margin-top:10px} .btns button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
+.start{background:#FFD400} .pause{background:#e5e7eb} .finish{background:#111827;color:#fff} .gps{background:#fff;border:1px solid #ccc}
+label{display:block;margin:10px 0 4px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;background:#fff;color:#374151}
+.tariffs{display:flex;gap:6px} .tariffs button{flex:1;padding:10px;border:1px solid #d1d5db;border-radius:10px;background:#eee;cursor:pointer;font-weight:bold;color:#4B5563}
+.tariffs button.on{background:#d1d5db;color:#374151;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.extra{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #eee;font-size:14px}
+.total{font-size:26px;font-weight:900;text-align:center;margin:10px 0}
+.small{font-size:12px;color:#6b7280;text-align:center}
+.wa{width:100%;padding:13px;background:#25D366;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="lang">
-<button onclick="setLang('he')" id="b-he" class="active">עברית</button>
-<button onclick="setLang('ar')" id="b-ar">العربية</button>
-<button onclick="setLang('en')" id="b-en">English</button>
-</div>
+<div class="top">
 <div class="logo">L AI</div>
-<h1 id="title">מחשבון מונית - תעריף 2027</h1>
-<div class="sub" id="subtitle">מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב</div>
+<h1 id="h1">מחשבון מונית - תעריף 2027</h1>
+<div class="sub" id="hsub">מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב</div>
 
-<div class="box">
+<div class="langs">
+<button id="lg-he" class="on" onclick="setLang('he')">עברית</button>
+<button id="lg-ar" onclick="setLang('ar')">العربية</button>
+<button id="lg-en" onclick="setLang('en')">English</button>
+</div>
+
+<div class="card">
+<h2 id="t-smart">מונה חכם</h2>
+<div class="statusrow">
+<button id="eilat-smart" class="eilat" onclick="toggleEilat('smart')">אילת - ללא מע״מ</button>
+<span class="badge" id="status">מוכן</span>
+<span class="badge" id="tariff-now">תעריף 1</span>
+</div>
+<div class="big" id="meter-price">0.00 ₪</div>
+<div class="grid2">
+<div><small id="l-time">זמן</small><br><b id="meter-time">00:00:00</b></div>
+<div><small id="l-dist">מרחק</small><br><b id="meter-dist">0.0 ק״מ</b></div>
+<div><small id="l-wait">המתנה</small><br><b id="meter-wait">00:00</b></div>
+</div>
+<div class="small" id="gps-note">GPS נותן מיקום בלבד, השעה היא שעון ישראל. התעריף מתחלף בדיוק ב-:00:00. תעריף 3 מסתיים ב-06:00:00.</div>
+<div class="btns">
+<button class="start" id="btn-start" onclick="startTrip()">התחל נסיעה</button>
+<button class="pause" onclick="pauseTrip()">השהה</button>
+<button class="finish" onclick="finishTrip()">סיום</button>
+</div>
+<button class="gps" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;cursor:pointer" onclick="enableGPS()">הפעל GPS למרחק</button>
+</div>
+
+<div class="card">
+<h2 id="t-calc">מחשבון מחיר מוסכם</h2>
 <label id="l-from">עיר מוצא</label>
 <input id="from" list="cities" placeholder="">
-<datalist id="cities"></datalist>
-
 <label id="l-to">עיר יעד</label>
-<input id="to" list="cities" value="נמל התעופה בן גוריון" placeholder="">
-
-<div class="row">
-<div><label id="l-date">תאריך</label><input type="date" id="date"></div>
-<div><label id="l-time">שעה</label><input type="time" id="time"></div>
+<input id="to" list="cities" placeholder="">
+<datalist id="cities"></datalist>
+<div class="grid2" style="background:none">
+<div style="text-align:right"><label id="l-date">תאריך</label><input type="date" id="date"></div>
+<div style="text-align:right"><label id="l-hour">שעה</label><input type="time" id="hour"></div>
 </div>
-<div class="row">
-<div><label id="l-pass">נוסעים</label><select id="pass"></select></div>
-<div><label id="l-bags">מזוודות</label><select id="bags"></select></div>
+<div class="grid2" style="background:none">
+<div style="text-align:right"><label id="l-pass">נוסעים עד 19</label><select id="pass"></select></div>
+<div style="text-align:right"><label id="l-bags">מזוודות</label><select id="bags"></select></div>
+</div>
+<label id="l-tariff">תעריף</label>
+<div class="tariffs">
+<button id="tf1" class="on" onclick="setTariff(1)">1</button>
+<button id="tf2" onclick="setTariff(2)">2</button>
+<button id="tf3" onclick="setTariff(3)">3 - סופ״ש</button>
+<button id="eilat-calc" class="eilat" style="flex:1.2" onclick="toggleEilat('calc')">אילת</button>
 </div>
 
-<button class="calc" onclick="calc()" id="btn">חשב מחיר מוסכם</button>
+<div style="margin-top:12px">
+<b id="l-extra">תוספות</b>
+<div class="extra"><span>שיחת טלפון - הזמנה</span><span><input type="checkbox" id="ex-phone" onchange="recalc()"> 5.78 ₪</span></div>
+<div class="extra"><span>מנתב״ג - כולל אגרת נמל ומעקב טיסה</span><span><input type="checkbox" id="ex-natbag" onchange="recalc()"> 5.00 ₪ + 20 ₪</span></div>
+<div class="extra"><span>רמון / חיפה</span><span><input type="checkbox" id="ex-ramon" onchange="recalc()"> 2.00 ₪</span></div>
+<div class="extra"><span>כביש 6 מלא</span><span><input type="checkbox" id="ex-h6" onchange="recalc()"> 19.48 ₪</span></div>
+<div class="extra"><span>כביש 6 מקטע 18</span><span><input type="checkbox" id="ex-h6s" onchange="recalc()"> 7.48 ₪</span></div>
+<div class="extra"><span>מנהרות הכרמל - כיוון אחד</span><span><input type="checkbox" id="ex-c1" onchange="recalc()"> 11.59 ₪</span></div>
+<div class="extra"><span>מנהרות הכרמל - הלוך ושוב</span><span><input type="checkbox" id="ex-c2" onchange="recalc()"> 23.18 ₪</span></div>
+<div class="extra"><span>כיסא תינוק / סלקל</span><span><input type="checkbox" id="ex-baby" onchange="recalc()"> 60 ₪</span></div>
+<div class="extra"><span>בוסטר</span><span><input type="checkbox" id="ex-boost" onchange="recalc()"> 40 ₪</span></div>
+<div class="extra"><span>סטיישן - 4 מזוודות אוטומטי</span><span id="st-note">+20 ₪</span></div>
+</div>
 
-<div class="result" id="res">
-<div id="r-dist"></div>
-<div id="r-time"></div>
-<div style="margin-top:8px"><span id="r-label">מחיר מוסכם:</span> <span class="price" id="r-price"></span> ₪</div>
-<div><small id="r-note">חישוב ממרכז העיר למרכז העיר, בממוצע. בלי כתובת, בלי רחוב.</small></div>
-<div style="margin-top:10px"><button onclick="book()" style="padding:10px 18px;background:#25D366;border:none;border-radius:10px;font-weight:bold;cursor:pointer">הזמנה ב-WhatsApp</button></div>
+<label id="l-tip">טיפ</label>
+<div class="grid2" style="background:none">
+<div style="text-align:right"><small>טיפ לפי %</small><input type="number" id="tip-p" placeholder="" oninput="recalc()"></div>
+<div style="text-align:right"><small>טיפ לפי ₪</small><input type="number" id="tip-s" placeholder="" oninput="recalc()"></div>
+</div>
+
+<div class="total" id="calc-total">— ₪</div>
+<div class="small" id="calc-detail"></div>
+<div class="small" id="eilat-note" style="display:none;color:#0284c7">אילת - ללא מע״מ. חיסכון במע״מ מוצג במחיר.</div>
+<button class="calc wa" onclick="calcPrice();recalc()" id="btn-calc">חשב מחיר</button>
+<button class="wa" onclick="book()">הזמנה ב-WhatsApp</button>
+<div class="small" style="margin-top:10px">טלפון להזמנות: 050-8688825 • loai_the_1st@hotmail.com • ח.פ. 036378644 • Loaitaxi.com<br>חישוב ממרכז העיר למרכז העיר בממוצע, בלי כתובת מדויקת.</div>
 </div>
 </div>
 
 <script>
-const CITIES = {
-"ירושלים":[31.7683,35.2137],"תל אביב-יפו":[32.0853,34.7818],"תל אביב":[32.0853,34.7818],"חיפה":[32.7940,34.9896],"ראשון לציון":[31.9730,34.7925],"פתח תקווה":[32.0870,34.8870],"אשדוד":[31.8014,34.6435],"נתניה":[32.3215,34.8532],"באר שבע":[31.2518,34.7913],"חולון":[32.0150,34.7870],"בני ברק":[32.0870,34.8330],"רמת גן":[32.0820,34.8100],"אשקלון":[31.6693,34.5715],"רחובות":[31.8947,34.8113],"בת ים":[32.0170,34.7450],"הרצליה":[32.1660,34.8240],"כפר סבא":[32.1740,34.9060],"רעננה":[32.1830,34.8710],"מודיעין":[31.8980,35.0060],"נהריה":[33.0050,35.0970],"עכו":[32.9230,35.0700],"אילת":[29.5580,34.9480],"טבריה":[32.7920,35.5420],"צפת":[32.9640,35.4950],"נצרת":[32.7020,35.2970],"עפולה":[32.6090,35.2900],"דימונה":[31.0660,35.0330],"לוד":[31.9500,34.9000],"רמלה":[31.9250,34.8660],"יבנה":[31.9190,34.7380],"נס ציונה":[31.9290,34.8000],"גבעתיים":[32.0710,34.8100],"קריית אונו":[32.0600,34.8880],"קריית גת":[31.6080,34.7700],"כרמיאל":[32.9160,35.3010],"ערד":[31.2600,35.1940],"נמל התעופה בן גוריון":[32.0090,34.8860],"נתב״ג":[32.0090,34.8860]
-};
-// מחירים קבועים לנתב"ג
-const FIXED = {"חיפה":480,"תל אביב-יפו":170,"תל אביב":170,"בת ים":160,"חולון":155,"פתח תקווה":160,"נתניה":280,"ירושלים":290,"באר שבע":450,"אשדוד":240,"ראשון לציון":150,"רחובות":140,"רמת גן":160,"הרצליה":190,"כפר סבא":200,"רעננה":200,"אשקלון":300,"טבריה":480,"צפת":520,"אילת":1200};
-
-const dl=document.getElementById('cities');
-Object.keys(CITIES).forEach(c=>{let o=document.createElement('option');o.value=c;dl.appendChild(o);});
+const CITIES={ "ירושלים":[31.7683,35.2137],"תל אביב-יפו":[32.0853,34.7818],"תל אביב":[32.0853,34.7818],"חיפה":[32.794,34.9896],"ראשון לציון":[31.973,34.7925],"פתח תקווה":[32.087,34.887],"אשדוד":[31.8014,34.6435],"נתניה":[32.3215,34.8532],"באר שבע":[31.2518,34.7913],"חולון":[32.015,34.787],"בני ברק":[32.087,34.833],"רמת גן":[32.082,34.81],"אשקלון":[31.6693,34.5715],"רחובות":[31.8947,34.8113],"בת ים":[32.017,34.745],"הרצליה":[32.166,34.824],"כפר סבא":[32.174,34.906],"רעננה":[32.183,34.871],"מודיעין":[31.898,35.006],"נהריה":[33.005,35.097],"עכו":[32.923,35.07],"אילת":[29.558,34.948],"טבריה":[32.792,35.542],"צפת":[32.964,35.495],"נצרת":[32.702,35.297],"עפולה":[32.609,35.29],"דימונה":[31.066,35.033],"לוד":[31.95,34.9],"רמלה":[31.925,34.866],"יבנה":[31.919,34.738],"נס ציונה":[31.929,34.8],"גבעתיים":[32.071,34.81],"קריית אונו":[32.06,34.888],"קריית גת":[31.608,34.77],"כרמיאל":[32.916,35.301],"ערד":[31.26,35.194],"נמל התעופה בן גוריון":[32.009,34.886],"נתב״ג":[32.009,34.886],"אופקים":[31.312,34.621],"שדרות":[31.524,34.596],"נתיבות":[31.419,34.595],"רהט":[31.394,34.911] };
+const FIXED={"חיפה":480,"תל אביב-יפו":170,"תל אביב":170,"בת ים":160,"חולון":155,"פתח תקווה":160,"נתניה":280,"ירושלים":290,"באר שבע":450,"אשדוד":240,"ראשון לציון":150,"רחובות":140,"רמת גן":160,"הרצליה":190,"כפר סבא":200,"רעננה":200,"אשקלון":300,"טבריה":480,"צפת":520,"אילת":1200};
+const dl=document.getElementById('cities'); Object.keys(CITIES).forEach(c=>{let o=document.createElement('option');o.value=c;dl.appendChild(o);});
 const ps=document.getElementById('pass'); for(let i=1;i<=19;i++){let o=document.createElement('option');o.value=i;o.textContent=i;ps.appendChild(o);}
 const bg=document.getElementById('bags'); for(let i=0;i<=10;i++){let o=document.createElement('option');o.value=i;o.textContent=i;bg.appendChild(o);}
-
-function hav(a,b){const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-function round5(n){return Math.ceil(n/5)*5;}
-function calc(){
-let f=document.getElementById('from').value.trim();
-let t=document.getElementById('to').value.trim();
-if(!CITIES[f]||!CITIES[t]){alert('תבחר עיר מהרשימה');return;}
-let dist=hav(CITIES[f],CITIES[t]);
-let price;
-if(t.includes('בן גוריון')||t.includes('נתב')&&FIXED[f]) price=FIXED[f];
-else if(f.includes('בן גוריון')&&FIXED[t]) price=FIXED[t];
-else price=round5(110+dist*3.2);
-let bags=parseInt(document.getElementById('bags').value);
-if(bags===4) price+=20;
-if(bags>4) price+=60;
-let mins=Math.round(dist*1.4+15);
-document.getElementById('res').style.display='block';
-document.getElementById('r-dist').textContent='מרחק ממוצע מרכז למרכז: '+dist.toFixed(1)+' ק"מ';
-document.getElementById('r-time').textContent='זמן משוער: '+mins+' דקות';
-document.getElementById('r-price').textContent=price;
+let tariff=1, eilatSmart=false, eilatCalc=false, running=false, paused=false, startTs=0, elapsed=0, distKm=0, lastPos=null, waitSec=0, timerInt=null, basePrice=0;
+function israelNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})); }
+function autoTariff(){ let d=israelNow(); let day=d.getDay(), h=d.getHours(); let t=1; if(day===6) t=3; else if(day===5 && h>=16) t=3; else if(day===0 && h<6) t=3; else if(h>=21||h<5.5) t=2; return t; }
+function updateTariffLabel(){ let t=autoTariff(); document.getElementById('tariff-now').textContent='תעריף '+t+(t===3?' - סופ״ש':''); }
+setInterval(updateTariffLabel,1000); updateTariffLabel();
+function setTariff(n){ tariff=n; document.querySelectorAll('.tariffs button').forEach(b=>b.classList.remove('on')); document.getElementById('tf'+n).classList.add('on'); recalc(); }
+function toggleEilat(which){ if(which==='smart'){ eilatSmart=!eilatSmart; document.getElementById('eilat-smart').classList.toggle('on',eilatSmart); } else { eilatCalc=!eilatCalc; document.getElementById('eilat-calc').classList.toggle('on',eilatCalc); document.getElementById('eilat-note').style.display=eilatCalc?'block':'none'; } recalc(); updateMeter(); }
+function hav(a,b){ const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180; const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function round5(n){ return Math.ceil(n/5)*5; }
+function fmt(s){ let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
+function startTrip(){ if(running&&!paused) return; if(paused){ startTs=Date.now()-(elapsed*1000); paused=false; } else { elapsed=0; distKm=0; waitSec=0; startTs=Date.now(); } running=true; document.getElementById('status').textContent='בנסיעה'; document.getElementById('status').className='badge run'; if(timerInt) clearInterval(timerInt); timerInt=setInterval(tick,1000); }
+function pauseTrip(){ if(!running) return; paused=true; running=false; document.getElementById('status').textContent='מושהה'; document.getElementById('status').className='badge pause'; clearInterval(timerInt); }
+function finishTrip(){ running=false; paused=false; clearInterval(timerInt); document.getElementById('status').textContent='הסתיימה'; document.getElementById('status').className='badge done'; }
+function tick(){ if(!running) return; elapsed=Math.floor((Date.now()-startTs)/1000); document.getElementById('meter-time').textContent=fmt(elapsed); updateMeter(); }
+function updateMeter(){ let t=autoTariff(); let perKm=t===1?5.6:t===2?6.8:7.9; let open=12.5; let price=open+distKm*perKm+ (waitSec/60)*1.4; if(eilatSmart) price=price/1.18; document.getElementById('meter-price').textContent=price.toFixed(2)+' ₪'; document.getElementById('meter-dist').textContent=distKm.toFixed(1)+' ק״מ'; }
+function enableGPS(){ if(!navigator.geolocation){ alert('אין GPS'); return; } navigator.geolocation.watchPosition(p=>{ let cur=[p.coords.latitude,p.coords.longitude]; if(lastPos){ let d=hav(lastPos,cur); if(p.coords.speed!=null && p.coords.speed<1) waitSec+=1; else distKm+=d; } lastPos=cur; document.getElementById('meter-wait').textContent=fmt(waitSec); updateMeter(); },()=>alert('אישור GPS נדרש'),{enableHighAccuracy:true}); alert('GPS הופעל - מיקום בלבד, השעה היא שעון ישראל'); }
+function calcPrice(){
+ let f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();
+ if(!CITIES[f]||!CITIES[t]){ alert('תבחר עיר מהרשימה'); return 0; }
+ let dist=hav(CITIES[f],CITIES[t]); let price;
+ if((t.includes('בן גוריון')||t.includes('נתב'))&&FIXED[f]) price=FIXED[f];
+ else if((f.includes('בן גוריון')||f.includes('נתב'))&&FIXED[t]) price=FIXED[t];
+ else price=round5(110+dist*3.2);
+ let bags=parseInt(document.getElementById('bags').value||0);
+ if(bags===4) price+=20; if(bags>4) price+=60;
+ let pass=parseInt(document.getElementById('pass').value||1);
+ if(pass>=5) price+=80;
+ document.getElementById('calc-detail').textContent='מרחק ממוצע מרכז למרכז: '+dist.toFixed(1)+' ק״מ • '+f+' -> '+t;
+ return price;
 }
-function book(){let f=document.getElementById('from').value;let t=document.getElementById('to').value;let p=document.getElementById('r-price').textContent||'';let msg=encodeURIComponent('היי, רוצה להזמין מונית מ-'+f+' ל-'+t+' מחיר: '+p+' ₪');window.open('https://wa.me/972508688825?text='+msg,'_blank');}
+function recalc(){
+ let base=calcPrice(); if(!base) return;
+ let extra=0;
+ if(document.getElementById('ex-phone').checked) extra+=5.78;
+ if(document.getElementById('ex-natbag').checked) extra+=25;
+ if(document.getElementById('ex-ramon').checked) extra+=2;
+ if(document.getElementById('ex-h6').checked) extra+=19.48;
+ if(document.getElementById('ex-h6s').checked) extra+=7.48;
+ if(document.getElementById('ex-c1').checked) extra+=11.59;
+ if(document.getElementById('ex-c2').checked) extra+=23.18;
+ if(document.getElementById('ex-baby').checked) extra+=60;
+ if(document.getElementById('ex-boost').checked) extra+=40;
+ let total=base+extra;
+ let tp=parseFloat(document.getElementById('tip-p').value||0), ts=parseFloat(document.getElementById('tip-s').value||0);
+ if(tp) total+= total*tp/100; if(ts) total+=ts;
+ if(eilatCalc){ let before=total; total=total/1.18; document.getElementById('calc-detail').textContent+=' • חיסכון מע״מ אילת: '+(before-total).toFixed(2)+' ₪'; }
+ total=round5(total);
+ document.getElementById('calc-total').textContent=total+' ₪';
+}
+function book(){ let f=document.getElementById('from').value, t=document.getElementById('to').value, p=document.getElementById('calc-total').textContent; let msg=encodeURIComponent('היי, רוצה להזמין מונית מ-'+f+' ל-'+t+' מחיר: '+p); window.open('https://wa.me/972508688825?text='+msg,'_blank'); }
 function setLang(l){
-document.documentElement.dir=(l==='en')?'ltr':'rtl';
-document.getElementById('b-he').className=l==='he'?'active':'';document.getElementById('b-ar').className=l==='ar'?'active':'';document.getElementById('b-en').className=l==='en'?'active':'';
-if(l==='he'){document.getElementById('title').textContent='מחשבון מונית - תעריף 2027';document.getElementById('subtitle').textContent='מונית לשדה התעופה בן גוריון מכל הארץ, הלוך ושוב';document.getElementById('l-from').textContent='עיר מוצא';document.getElementById('l-to').textContent='עיר יעד';document.getElementById('btn').textContent='חשב מחיר מוסכם';}
-if(l==='ar'){document.getElementById('title').textContent='حاسبة تاكسي - تعريفة 2027';document.getElementById('subtitle').textContent='تاكسي إلى مطار بن غوريون من كل أنحاء البلاد، ذهابًا وإيابًا';document.getElementById('l-from').textContent='مدينة الانطلاق';document.getElementById('l-to').textContent='مدينة الوصول';document.getElementById('btn').textContent='احسب سعر متفق عليه';}
-if(l==='en'){document.getElementById('title').textContent='Taxi Calculator - Fare 2027';document.getElementById('subtitle').textContent='Taxi to Ben Gurion Airport from all over the country, round trip';document.getElementById('l-from').textContent='Origin city';document.getElementById('l-to').textContent='Destination city';document.getElementById('btn').textContent='Calculate agreed fare';}
+ document.documentElement.dir=(l==='en')?'ltr':'rtl';
+ document.getElementById('lg-he').className=l==='he'?'on':''; document.getElementById('lg-ar').className=l==='ar'?'on':''; document.getElementById('lg-en').className=l==='en'?'on':'';
+ if(l==='he'){ document.getElementById('h1').textContent='מחשבון מונית - תעריף 2027'; document.getElementById('t-smart').textContent='מונה חכם'; document.getElementById('t-calc').textContent='מחשבון מחיר מוסכם'; document.getElementById('btn-calc').textContent='חשב מחיר'; }
+ if(l==='ar'){ document.getElementById('h1').textContent='حاسبة تاكسي - تعريفة 2027'; document.getElementById('t-smart').textContent='عداد ذكي'; document.getElementById('t-calc').textContent='حاسبة سعر متفق عليه'; document.getElementById('btn-calc').textContent='احسب السعر'; }
+ if(l==='en'){ document.getElementById('h1').textContent='Taxi Calculator - Fare 2027'; document.getElementById('t-smart').textContent='Smart Meter'; document.getElementById('t-calc').textContent='Agreed Fare Calculator'; document.getElementById('btn-calc').textContent='Calculate fare'; }
 }
+document.getElementById('from').addEventListener('change',recalc);
+document.getElementById('to').addEventListener('change',recalc);
+document.getElementById('bags').addEventListener('change',recalc);
+document.getElementById('pass').addEventListener('change',recalc);
 </script>
 </body>
 </html>
